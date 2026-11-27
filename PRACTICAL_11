@@ -1,0 +1,34 @@
+
+# Smart Home Security System
+# Logical inference using propositional logic
+
+# Given facts
+motion = True
+security_active = True
+door_open = False
+
+# Knowledge base rules
+def security_alert(motion, security_active, door_open):
+    if motion and security_active:
+        return True
+    elif door_open and security_active:
+        return True
+    else:
+        return False
+
+# Perform inference
+alert = security_alert(
+    motion,
+    security_active,
+    door_open
+)
+
+# Display results
+print("Motion Detected:", motion)
+print("Security Active:", security_active)
+print("Door Open:", door_open)
+
+if alert:
+    print("Conclusion: Security Alert Generated!")
+else:
+    print("Conclusion: No Security Alert!")
