@@ -1,0 +1,68 @@
+
+# Practical 12: Simple k-NN Algorithm
+
+# Toy Dataset
+X = [
+    [2, 50], [3, 60],
+    [4, 65], [5, 70],
+    [6, 80], [7, 85],
+    [8, 90], [9, 95]
+]
+
+# 0 = Fail, 1 = Pass
+y = [0, 0, 0, 0, 1, 1, 1, 1]
+
+# Function to calculate distance
+def distance(a, b):
+    return ((a[0] - b[0]) ** 2 +
+            (a[1] - b[1]) ** 2) ** 0.5
+
+# k-NN prediction function
+def knn_predict(new_data, k=3):
+    distances = []
+
+    for i in range(len(X)):
+        d = distance(new_data, X[i])
+        distances.append((d, y[i]))
+
+    distances.sort(key=lambda item: item[0])
+
+    neighbors = distances[:k]
+
+    votes = [item[1] for item in neighbors]
+
+    return 1 if votes.count(1) > votes.count(0) else 0
+
+# Test the model
+test_data = [[3, 60], [8, 90]]
+actual = [0, 1]
+
+predicted = []
+
+for student in test_data:
+    result = knn_predict(student)
+    predicted.append(result)
+
+# Display results
+print("Actual Results:", actual)
+print("Predicted Results:", predicted)
+
+# Calculate accuracy
+correct = 0
+
+for i in range(len(actual)):
+    if actual[i] == predicted[i]:
+        correct += 1
+
+accuracy = (correct / len(actual)) * 100
+
+print("Accuracy:", accuracy, "%")
+
+# New student prediction
+new_student = [7, 85]
+prediction = knn_predict(new_student)
+
+if prediction == 1:
+    print("New Student: PASS")
+else:
+    print("New Student: FAIL")
